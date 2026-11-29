@@ -16,6 +16,15 @@ $barra=[
      ]
 ];
 
+if (!$acceso->hayUsuario()) {
+    header("Location: /aplicacion/acceso/login.php");
+    exit;
+}
+if (!$acceso->puedePermiso(1)) {
+    paginaError("No tiene permiso para acceder a esta página");
+    exit;
+}
+
 //Variables
 $errores = [];
 $guardado = false;
@@ -90,7 +99,7 @@ function cuerpo($datos,$errores,$guardado)
 
     <br>
     <br>
-    <a href="index.php">Ir a la pagina de inicio</a>
+    <a href="index.php" class="mi-boton">Ir a la pagina de inicio</a>
     <div id="documento">
         <h2>Configurar colores</h2>
         <?php if($guardado) ?><p>Colores guardados</p>

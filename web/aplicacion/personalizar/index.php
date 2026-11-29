@@ -67,8 +67,9 @@ function cuerpo($accesos)
 
     <br>
     <br>
-    <a href="personalizar.php">Personalizar fondo</a>
-    <a href="../texto/verTextos.php">Pagina con textos</a>
+    <a href="personalizar.php" class="mi-boton">Personalizar fondo</a>
+    <a href="../texto/verTextos.php" class="mi-boton">Pagina con textos</a>
+    <a href="../acceso/login.php" class="mi-boton">Inicio de sesion</a>
     <div id="documento">
         <h2>Pagina de informacion</h2>
         <p>Aqui se muestra los colores que se haya configurado</p>

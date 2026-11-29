@@ -19,6 +19,17 @@ class Acceso {
         $this->recogerDeSesion();
         
     }
+
+    //Funciones sin sobrecarga dinamica de propiedades 
+    public function __get(string $nombre):mixed
+    {
+        throw new \Exception('Propiedad inaccesible o inexistente:'. $nombre);
+    }
+        
+        public function __set(string $nombre, mixed $valor)
+        {
+            throw new \Exception('No se pueden crear propiedades dinamicas:'. $nombre);
+    }
     
     /**
      * Funcion privada para guardar la información en la sesión
@@ -42,6 +53,7 @@ class Acceso {
      {
          $_SESSION["acceso"]["validado"]=false;
      }
+     return true;
     }
     
     /**
@@ -118,6 +130,7 @@ class Acceso {
      * @return boolean Devuelve true si hay usuario registrado. False en caso contrario
      */
     public function hayUsuario():bool {
+        return $this -> _validado;
      }
     
     
@@ -128,7 +141,7 @@ class Acceso {
      * @return bool Devuelve true si hay usuario registrado y tiene el permiso indicado
      */
     public function puedePermiso(int $numero):bool {
-       
+       return $this->_validado && (($this->_permisos[$numero] ?? false) === true);
     }
     
     
@@ -143,7 +156,7 @@ class Acceso {
       */
     public function getNick():string|false 
     { 
-       
+       return $this->hayUsuario() ? $this->_nick : false;
     }
   
     /**

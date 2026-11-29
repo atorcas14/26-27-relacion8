@@ -1,6 +1,6 @@
 <?php 
 
-include_once(dirname(__FILE__) . "/aplicacion/clases/curso2026/Muebles.php"); 
+ 
 
 error_reporting(0);
 
@@ -29,6 +29,13 @@ spl_autoload_register(function ($clase){
             throw new Exception("La clase $clase no se ha encontrado.");
         }
 });
+
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+$acl = new ACLArray();
+$acceso = new Acceso();
 
 include(RUTABASE."/aplicacion/plantilla/plantilla.php");
 

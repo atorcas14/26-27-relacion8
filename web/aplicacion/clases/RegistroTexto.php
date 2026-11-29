@@ -25,6 +25,9 @@ class RegistroTexto{
         return $this->fechaHora;
     }
 
-    
+    public function __toString(): string
+    {
+        return "[" . $this->fechaHora->format("d/m/Y H:i:s") . "] " . $this->cadena;
+    }
 }
 
