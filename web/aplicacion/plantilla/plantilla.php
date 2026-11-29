@@ -46,6 +46,7 @@ function finCabecera()
 ?>
     </head>
 <?php   
+    estiloPersonalizado();
 }
 
 function inicioCuerpo(string $cabecera, array $barraUbi=[])
@@ -57,7 +58,7 @@ function inicioCuerpo(string $cabecera, array $barraUbi=[])
         <div id="documento">
         
             <header>
-                <a href="../../index.php"><img src="../../imagenes/logoTiendaMuebles.png" id="img1"></a>
+                <a href="../../index.php"><img src="../../imagenes/logo.png" id="img1"></a>
                 <h1 id="titulo"><?php echo $cabecera;?></h1>
             </header>
             
@@ -75,7 +76,7 @@ function inicioCuerpo(string $cabecera, array $barraUbi=[])
                     <li><a href="/aplicacion/pruebas/index.php">Ejemplos Basicos</a></li>
                     
                 </ul> 
-                <a href="../principal/pruebas.php" class="mi-boton">Relacion 6</a>
+                <a href="/aplicacion/personalizar/index.php" class="mi-boton">Relacion 8</a><br>
                 
             </div>
 
@@ -99,7 +100,19 @@ function inicioCuerpo(string $cabecera, array $barraUbi=[])
                         }
                 ?>
             </div>
-            
+            <?php
+            if ($acceso->hayUsuario()) {
+                echo "Usuario: " . htmlspecialchars($acceso->getNombre());
+                echo " <a href='/aplicacion/acceso/loggout.php'>Cerrar sesión</a>";
+                echo " <a href='/aplicacion/personalizar/index.php'>Personalizar</a>";
+                echo " <a href='/aplicacion/texto/verTextos.php'>Textos</a>";
+                if ($acceso->puedePermiso(1)) {
+                    echo " <a href='/aplicacion/personalizar/personalizar.php'>Configurar colores</a>";
+                }
+            } else {
+                echo "<a href='/aplicacion/acceso/login.php'>Iniciar sesión</a>";
+            }
+            ?>
             <div>
 <?php   
 }
