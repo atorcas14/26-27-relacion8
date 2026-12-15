@@ -77,7 +77,7 @@ function inicioCuerpo(string $cabecera, array $barraUbi=[])
                     
                 </ul> 
                 <a href="/aplicacion/personalizar/index.php" class="mi-boton">Relacion 8</a><br>
-                <a href="/aplicacion/relacion9/index.php" class="mi-boton">Relacion 9</a><br>
+                <a href="/aplicacion/usuarios/index.php" class="mi-boton">Relacion 9</a><br>
                 
             </div>
 

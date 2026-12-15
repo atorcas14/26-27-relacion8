@@ -1,6 +1,6 @@
 <?php
 // Funciones comunes del CRUD de usuarios (validación, foto, formulario, control de acceso)
-include_once(dirname(__FILE__) . "/../librerias/val_normal.php");
+include_once(dirname(__FILE__) . "/../../scripts/librerias/val_normal.php");
 
 function uEsc($t): string { return htmlspecialchars((string)$t); }
 

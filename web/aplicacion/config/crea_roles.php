@@ -1,5 +1,4 @@
 <?php
-// aplicacion/config/crearRoles.php (ejecutar una vez y borrar)
 include_once(dirname(__FILE__) . "/../../cabecera.php");
 
 $acl->anadirRole("normales", [1 => true]);

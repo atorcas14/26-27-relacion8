@@ -1,6 +1,6 @@
 <?php
 include_once(dirname(__FILE__) . "/../../cabecera.php");
-include_once(dirname(__FILE__) . "/../../scripts/datos/usuarios_comun.php");
+include_once(dirname(__FILE__) . "/usuarios_comun.php");
 exigirPermisos($acceso, [2]);
 //controlador
 $barraUbi = [
