@@ -34,7 +34,11 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-$acl = new ACLArray();
+// $acl = new ACLArray();
+// $acceso = new Acceso();
+
+include(RUTABASE . "/aplicacion/config/acceso_bd.php");
+$acl = new ACLBD($servidor, $usuario, $contrasena, $baseDatos);
 $acceso = new Acceso();
 
 include(RUTABASE."/aplicacion/plantilla/plantilla.php");
